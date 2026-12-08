@@ -1,55 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joe Petro</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <script>
-        function toggleNav() {
-            var footerSymbol = document.getElementById("footer-symbol");
-            var navBar = document.getElementById("nav-bar");
-            if (footerSymbol.textContent === "●") {
-                footerSymbol.textContent = "○";
-                navBar.style.display = "block";
-            } else {
-                footerSymbol.textContent = "●";
-                navBar.style.display = "none";
-            }
-        }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joe Petro</title>
+<meta name="description" content="Joe Petro is a comedy writer in Los Angeles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 10 80 80'%3E%3Cpath fill='%23191716' d='M10,10 L90,10 L90,50 C90,72.091 72.091,90 50,90 C27.909,90 10,72.091 10,50 L10,42 L26,42 L26,50 C26,63.255 36.745,74 50,74 C63.255,74 74,63.255 74,50 L74,26 L10,26 Z M42,42 L58,42 L58,50 C58,54.418 54.418,58 50,58 C45.582,58 42,54.418 42,50 Z'/%3E%3C/svg%3E">
+<style>
+/* ── Settings: change these numbers, or use the Edit panel ───────── */
+:root{
+  --mark:21px;        /* logo size */
+  --gap:20px;         /* space between logo column and text */
+  --size:14px;        /* text size */
+  --leading:1.75;     /* line spacing */
+  --foot-size:12.5px; /* footer text size */
+  --foot-gap:40px;    /* space between text and footer */
+  --width:560px;      /* width of the whole block */
+  --para:0px;         /* extra space between lines of the bio */
+  --track:0em;        /* letter spacing */
+  --foot-space:16px;  /* space between footer items */
+  --pad-top:48px;     /* page margins */
+  --pad-bottom:48px;
+  --pad-left:24px;
+  --pad-right:24px;
+  --shift-x:0px;      /* move the block off centre */
+  --shift-y:0px;
+  --mark-nudge:0px;   /* fine-tune logo up/down */
+  --dot-nudge:0px;    /* fine-tune dot up/down */
+  --dot:9px;          /* contact dot size */
+  --name-weight:400;  /* 400 normal, 600 bold */
+}
+/* ── Colors ──────────────────────────────────────────────────────── */
+:root{--bg:#faf9f6;--ink:#191716;--muted:#77726c;--orange:#d8461a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191716;--ink:#faf9f6;--muted:#a29d96;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#191716;--ink:#faf9f6;--muted:#a29d96;color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:var(--size)/var(--leading) -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);letter-spacing:var(--track)}
+/* everything sits in one block in the middle of the page */
+.page{width:min(100%,var(--width));transform:translate(var(--shift-x),var(--shift-y))}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+a:hover{color:var(--orange);text-decoration-color:var(--orange)}
+a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* two columns: logo + dot on one axis, text on the other */
+.g{display:grid;grid-template-columns:var(--mark) minmax(0,auto);column-gap:var(--gap);align-items:start}
+.mark{width:var(--mark);height:var(--mark);display:block;fill:var(--ink);transform:translateY(var(--mark-nudge))}
+.lines p{margin:0}
+.lines p+p{margin-top:var(--para)}
+.lines b{font-weight:var(--name-weight)}
+/* trim the first line to the top of its capitals, so it lines up with the top of the logo */
+.lines>p:first-child{text-box:trim-start cap alphabetic}
+@supports not (text-box:trim-start cap alphabetic){.lines{margin-top:calc(var(--size) * -.5)}}
+
+footer.g{margin-top:var(--foot-gap);align-items:center}
+.dot{justify-self:center;display:block;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--orange);position:relative;transform:translateY(var(--dot-nudge))}
+.dot::after{content:"";position:absolute;inset:-14px}
+.dot:hover{background:var(--ink)}
+.foot{font-size:var(--foot-size);line-height:1;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px var(--foot-space);text-box:trim-both cap alphabetic}
+
+@media (max-width:600px){body{padding:40px 22px}.page{transform:none}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">
-        <a href="https://www.joepetro.net">
-          <img src="/images/jp-logo-black.jpg" alt="Logo">
-        </a>
-            <div class="logo-text">
-                <h1>Joe Petro</h1>
-                <p>Los Angeles, CA</p>
-            </div>
-        </div>
-        <p><b>Joe Petro</b> is a comedy writer in Los Angeles.</p>
-        <p>He produces late night television on <a href="https://www.hbo.com/real-time-with-bill-maher" target="_blank">premium cable</a>.</p>
-        <p>His work has been published in McSweeney’s, featured by Esquire, and printed in at least one prestigious law journal.</p>
-        <p>You can read his writing <a href="/writing" target="_self">here</a>.</p>
-        <p>This is his <a href="https://www.clippingsilver.com/blog/" target="_self">blog</a>.</p>
-        <p>He hosts a mixtape club called <a href="https://mixtapeclub.substack.com/" target="_blank">Green Bananas</a>. Subscribers receive carefully considered and meticulously sequenced mixes.</p>
-        <p>In his spare time, he moonlights as the world's foremost unknown <a href="https://www.behance.net/atjoepetro" target="_blank">logo designer</a>.</p>
-        <p>Pretty much everybody wants to be his friend.</p>
-        <p>Click the dot to get in touch.</p>
-        <div class="footer" onclick="toggleNav()">
-            <span id="footer-symbol">●</span>
-            <div class="nav-bar" id="nav-bar">
-                <a href="/writing" target="_self">writing</a>
-                <a href="jpetro3-at-gmail-dot-com" target="_blank">email</a>
-                <a href="https://substack.com/@joepetro" target="_blank">substack</a>
-                <a href="https://www.instagram.com/atjoepetro" target="_blank">instagram</a>
-                <a href="https://bsky.app/profile/atjoepetro.bsky.social" target="_blank">bluesky</a>
-            </div>
-        </div>
-    </div>
+<div class="page">
+<main class="g">
+  <svg class="mark" viewBox="10 10 80 80" role="img" aria-label="JP"><path d="M10,10 L90,10 L90,50 C90,72.091 72.091,90 50,90 C27.909,90 10,72.091 10,50 L10,42 L26,42 L26,50 C26,63.255 36.745,74 50,74 C63.255,74 74,63.255 74,50 L74,26 L10,26 Z M42,42 L58,42 L58,50 C58,54.418 54.418,58 50,58 C45.582,58 42,54.418 42,50 Z"/></svg>
+  <div class="lines" id="lines">
+    <p><b>Joe Petro</b> is a comedy writer in Los Angeles.</p>
+    <p>He writes late night television on <a href="https://www.hbo.com/real-time-with-bill-maher">premium cable</a>.</p>
+    <p>His work has been published in McSweeney's, featured by Esquire, and printed in at least one prestigious law journal. <a href="https://www.mcsweeneys.net/articles/im-your-three-year-old-interior-designer-and-this-is-your-new-home-makeover">Here's an example.</a></p>
+    <p>He writes picture books that no one will publish.</p>
+    <p>This is his <a href="https://www.clippingsilver.com/blog/">blog</a>.</p>
+    <p>He hosts a mixtape club called <a href="https://mixtapeclub.substack.com/">Green Bananas</a>.</p>
+    <p>In his spare time, he moonlights as the world's foremost unknown <a href="https://www.behance.net/atjoepetro">logo designer</a>.</p>
+    <p>Pretty much everybody wants to be his friend.</p>
+  </div>
+</main>
+<footer class="g">
+  <a class="dot" href="mailto:joe@joepetro.net" aria-label="Email joe@joepetro.net" title="joe@joepetro.net"></a>
+  <div class="foot" id="foot"><span>Click the dot to get in touch.</span></div>
+</footer>
+</div>
+
 </body>
 </html>
