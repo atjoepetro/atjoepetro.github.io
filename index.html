@@ -16,7 +16,7 @@
   --foot-size:12.5px; /* footer text size */
   --foot-gap:40px;    /* space between text and footer */
   --width:560px;      /* width of the whole block */
-  --para:1.75em;      /* space between lines of the bio */
+  --para:1em;         /* space between lines of the bio */
   --track:0em;        /* letter spacing */
   --foot-space:16px;  /* space between footer items */
   --pad-top:48px;     /* page margins */
@@ -31,13 +31,14 @@
   --name-weight:400;  /* 400 normal, 600 bold */
 }
 /* ── Colors ──────────────────────────────────────────────────────── */
-:root{--bg:#faf9f6;--ink:#191716;--muted:#77726c;--orange:#d8461a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191716;--ink:#faf9f6;--muted:#a29d96;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#191716;--ink:#faf9f6;--muted:#a29d96;color-scheme:dark}
+/* same as Clipping Silver: off-white by day, its deep green at night */
+:root{--bg:#faf9f6;--ink:#191716;--text:#191716;--muted:#77726c;--orange:#d8461a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#20372a;--ink:#e6eae8;--text:#afc0b6;--muted:#94ad9f;--orange:#f0864f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#20372a;--ink:#e6eae8;--text:#afc0b6;--muted:#94ad9f;--orange:#f0864f;color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:var(--size)/var(--leading) -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);letter-spacing:var(--track)}
+body{background:var(--bg);color:var(--text);font:var(--size)/var(--leading) -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);letter-spacing:var(--track)}
 /* everything sits in one block in the middle of the page */
 .page{width:min(100%,var(--width));transform:translate(var(--shift-x),var(--shift-y))}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
