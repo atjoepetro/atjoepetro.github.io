@@ -9,13 +9,13 @@
 <style>
 /* ── Settings: change these numbers, or use the Edit panel ───────── */
 :root{
-  --mark:21px;        /* logo size */
-  --gap:20px;         /* space between logo column and text */
-  --size:14px;        /* text size */
+  --mark:23px;        /* logo size */
+  --gap:22px;         /* space between logo column and text */
+  --size:15.5px;        /* text size */
   --leading:1.75;     /* line spacing */
-  --foot-size:12.5px; /* footer text size */
-  --foot-gap:40px;    /* space between text and footer */
-  --width:560px;      /* width of the whole block */
+  --foot-size:13.75px; /* footer text size */
+  --foot-gap:44px;    /* space between text and footer */
+  --width:620px;      /* width of the whole block */
   --para:1em;         /* space between lines of the bio */
   --track:0em;        /* letter spacing */
   --foot-space:16px;  /* space between footer items */
@@ -27,7 +27,7 @@
   --shift-y:0px;
   --mark-nudge:0px;   /* fine-tune logo up/down */
   --dot-nudge:0px;    /* fine-tune dot up/down */
-  --dot:9px;          /* contact dot size */
+  --dot:10px;          /* contact dot size */
   --name-weight:400;  /* 400 normal, 600 bold */
 }
 /* ── Colors ──────────────────────────────────────────────────────── */
@@ -50,6 +50,7 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .mark{width:var(--mark);height:var(--mark);display:block;fill:var(--ink);transform:translateY(var(--mark-nudge))}
 .lines p{margin:0}
 .lines p+p{margin-top:var(--para)}
+.lines p{white-space:nowrap}  /* each sentence stays on one line */
 .lines b{font-weight:var(--name-weight)}
 /* trim the first line to the top of its capitals, so it lines up with the top of the logo */
 .lines>p:first-child{text-box:trim-start cap alphabetic}
@@ -63,7 +64,7 @@ footer.g{margin-top:var(--foot-gap);align-items:center}
 .dot.open{background:transparent}
 .foot{font-size:var(--foot-size);line-height:1;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px var(--foot-space);white-space:nowrap;text-box:trim-both ex alphabetic}
 
-@media (max-width:600px){body{padding:40px 22px}.page{transform:none}}
+@media (max-width:600px){body{padding:40px 22px}.page{transform:none}.lines p{white-space:normal}}
 </style>
 </head>
 <body>
