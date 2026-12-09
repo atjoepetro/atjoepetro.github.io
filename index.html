@@ -57,7 +57,10 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 footer.g{margin-top:var(--foot-gap);align-items:center}
 .dot{justify-self:center;display:block;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--orange);position:relative;transform:translateY(var(--dot-nudge))}
+.dot{border:0;padding:0;cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1.5px var(--orange)}
 .dot::after{content:"";position:absolute;inset:-14px}
+.dot.open{background:transparent}
+.dot.open:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .dot:hover{background:var(--ink)}
 .foot{font-size:var(--foot-size);line-height:1;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px var(--foot-space);text-box:trim-both cap alphabetic}
 
@@ -80,10 +83,19 @@ footer.g{margin-top:var(--foot-gap);align-items:center}
   </div>
 </main>
 <footer class="g">
-  <a class="dot" href="mailto:joe@joepetro.net" aria-label="Email joe@joepetro.net" title="joe@joepetro.net"></a>
+  <button class="dot" id="dot" type="button" aria-label="Show email address" aria-controls="foot" aria-expanded="false"></button>
   <div class="foot" id="foot"><span>Click the dot to get in touch.</span></div>
 </footer>
 </div>
+<script>
+/* the dot swaps the footer line for the email address, and back */
+{
+const dot=document.getElementById('dot'),addr=['joe','joepetro.net'].join('@');let say='';
+dot.addEventListener('click',()=>{const msg=document.querySelector('#foot span');if(!msg)return;
+  const open=!dot.classList.contains('open');dot.classList.toggle('open',open);dot.setAttribute('aria-expanded',open);
+  if(open){say=msg.textContent;msg.textContent='';const a=document.createElement('a');a.href='mailto:'+addr;a.textContent=addr;msg.appendChild(a);}else{msg.textContent=say;}});
+}
+</script>
 
 </body>
 </html>
