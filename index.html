@@ -89,10 +89,10 @@ footer.g{margin-top:var(--foot-gap);align-items:start}
 </footer>
 </div>
 <script>
-/* the dot swaps the footer line for contact info, and back */
+/* the dot swaps the footer line for the email address, and back */
 {
 const dot=document.getElementById('dot');let say='';
-const info=[['email',['joe','joepetro.net'].join('@'),'mailto:'],['blog','clippingsilver.com','https://www.'],['spotify','jpetro','https://open.spotify.com/user/']];
+const info=[['email',['joe','joepetro.net'].join('@'),'mailto:']];
 dot.addEventListener('click',()=>{const msg=document.querySelector('#foot span');if(!msg)return;
   const open=!dot.classList.contains('open');dot.classList.toggle('open',open);dot.setAttribute('aria-expanded',open);
   if(open){say=msg.textContent;msg.textContent='';msg.className='info';
