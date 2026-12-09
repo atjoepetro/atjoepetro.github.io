@@ -55,14 +55,15 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .lines>p:first-child{text-box:trim-start cap alphabetic}
 @supports not (text-box:trim-start cap alphabetic){.lines{margin-top:calc(var(--size) * -.5)}}
 
-footer.g{margin-top:var(--foot-gap);align-items:center}
+footer.g{margin-top:var(--foot-gap);align-items:start}
+/* the dot lines up with the first footer line, open or closed */
 .dot{justify-self:center;display:block;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--orange);position:relative;transform:translateY(var(--dot-nudge))}
 .dot{border:0;padding:0;cursor:pointer;font:inherit;box-shadow:inset 0 0 0 1.5px var(--orange)}
 .dot::after{content:"";position:absolute;inset:-14px}
 .dot.open{background:transparent}
-.dot.open:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.dot:hover{background:var(--ink)}
 .foot{font-size:var(--foot-size);line-height:1;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px var(--foot-space);text-box:trim-both cap alphabetic}
+.foot .info{display:grid;gap:calc(var(--foot-size) * .9)}
+.foot .info span{text-box:trim-both cap alphabetic}
 
 @media (max-width:600px){body{padding:40px 22px}.page{transform:none}}
 </style>
@@ -88,12 +89,15 @@ footer.g{margin-top:var(--foot-gap);align-items:center}
 </footer>
 </div>
 <script>
-/* the dot swaps the footer line for the email address, and back */
+/* the dot swaps the footer line for contact info, and back */
 {
-const dot=document.getElementById('dot'),addr=['joe','joepetro.net'].join('@');let say='';
+const dot=document.getElementById('dot');let say='';
+const info=[['email',['joe','joepetro.net'].join('@'),'mailto:'],['blog','clippingsilver.com','https://www.'],['spotify','jpetro','https://open.spotify.com/user/']];
 dot.addEventListener('click',()=>{const msg=document.querySelector('#foot span');if(!msg)return;
   const open=!dot.classList.contains('open');dot.classList.toggle('open',open);dot.setAttribute('aria-expanded',open);
-  if(open){say=msg.textContent;msg.textContent='';const a=document.createElement('a');a.href='mailto:'+addr;a.textContent=addr;msg.appendChild(a);}else{msg.textContent=say;}});
+  if(open){say=msg.textContent;msg.textContent='';msg.className='info';
+    info.forEach(([k,v,pre])=>{const row=document.createElement('span'),a=document.createElement('a');a.href=pre+v;a.textContent=v;row.append(k+': ',a);msg.appendChild(row);});}
+  else{msg.className='';msg.textContent=say;}});
 }
 </script>
 
