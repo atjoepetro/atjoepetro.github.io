@@ -19,7 +19,7 @@
   --para:1em;         /* space between lines of the bio */
   --track:0em;        /* letter spacing */
   --foot-space:16px;  /* space between footer items */
-  --pad-top:48px;     /* page margins */
+  --pad-top:16vh;     /* page margins: space above the block */
   --pad-bottom:48px;
   --pad-left:24px;
   --pad-right:24px;
@@ -38,8 +38,8 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--text);font:var(--size)/var(--leading) -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);letter-spacing:var(--track)}
-/* everything sits in one block in the middle of the page */
+body{background:var(--bg);color:var(--text);font:var(--size)/var(--leading) -apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left);letter-spacing:var(--track)}
+/* everything sits in one block, centred left to right, set high on the page */
 .page{width:min(100%,var(--width));transform:translate(var(--shift-x),var(--shift-y))}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 a:hover{color:var(--orange);text-decoration-color:var(--orange)}
