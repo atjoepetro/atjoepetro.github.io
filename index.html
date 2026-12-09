@@ -47,7 +47,8 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 /* two columns: logo + dot on one axis, text on the other */
 .g{display:grid;grid-template-columns:var(--mark) minmax(0,auto);column-gap:var(--gap);align-items:start}
-.mark{width:var(--mark);height:var(--mark);display:block;fill:var(--ink);transform:translateY(var(--mark-nudge))}
+.mark{cursor:pointer;outline:none;width:var(--mark);height:var(--mark);display:block;fill:var(--ink);transform:translateY(var(--mark-nudge))}
+.mark:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .lines p{margin:0}
 .lines p+p{margin-top:var(--para)}
 .lines p{white-space:nowrap}  /* each sentence stays on one line */
@@ -66,11 +67,12 @@ footer.g{margin-top:var(--foot-gap);align-items:center}
 
 @media (max-width:600px){body{padding:40px 22px}.page{transform:none}.lines p{white-space:normal}}
 </style>
+<script>try{var t=localStorage.getItem('jp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="page">
 <main class="g">
-  <svg class="mark" viewBox="10 10 80 80" role="img" aria-label="JP"><path d="M10,10 L90,10 L90,50 C90,72.091 72.091,90 50,90 C27.909,90 10,72.091 10,50 L10,42 L26,42 L26,50 C26,63.255 36.745,74 50,74 C63.255,74 74,63.255 74,50 L74,26 L10,26 Z M42,42 L58,42 L58,50 C58,54.418 54.418,58 50,58 C45.582,58 42,54.418 42,50 Z"/></svg>
+  <svg class="mark" id="mark" viewBox="10 10 80 80" role="button" tabindex="0" aria-label="JP. Switch between light and dark"><path d="M10,10 L90,10 L90,50 C90,72.091 72.091,90 50,90 C27.909,90 10,72.091 10,50 L10,42 L26,42 L26,50 C26,63.255 36.745,74 50,74 C63.255,74 74,63.255 74,50 L74,26 L10,26 Z M42,42 L58,42 L58,50 C58,54.418 54.418,58 50,58 C45.582,58 42,54.418 42,50 Z"/></svg>
   <div class="lines" id="lines">
     <p><b>Joe Petro is a comedy writer in Los Angeles.</b></p>
     <p>He currently writes for <a href="https://www.hbo.com/real-time-with-bill-maher" target="_blank" rel="noopener"><i>Real Time with Bill Maher</i></a> on HBO.</p>
@@ -88,6 +90,12 @@ footer.g{margin-top:var(--foot-gap);align-items:center}
 </footer>
 </div>
 <script>
+/* the logo switches light and dark, and remembers it */
+{
+const m=document.getElementById('mark'),R=document.documentElement;
+const flip=()=>{const cur=R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const next=cur==='dark'?'light':'dark';R.dataset.theme=next;try{localStorage.setItem('jp-theme',next)}catch(e){}};
+m.addEventListener('click',flip);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+}
 /* the dot swaps the footer line for the email address, and back, on the same line so nothing moves */
 {
 const dot=document.getElementById('dot'),addr=['joe','joepetro.net'].join('@');let say='';
